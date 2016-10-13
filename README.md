@@ -2,6 +2,20 @@
 
 XSLT transformations of SAML metadata
 
+## Contents
+
+Executables:
+
+* http_xsltproc.sh
+
+Library files:
+
+* list_all_IdP_DisplayNames_csv.xsl
+* list_all_IdPs_csv.xsl
+* list_all_RandS_IdPs_csv.xsl
+* list_all_RandS_SPs_csv.xsl
+* list_all_SPs_csv.xsl
+
 ## Installation
 
 Download the source, change directory to the source directory, and install the source into ``/tmp`` as follows:
