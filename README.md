@@ -68,7 +68,7 @@ Let's build an automated process that transforms the SAML metadata at ``xml_loca
 ```Shell
 xsl_file=$LIB_DIR/list_all_IdP_DisplayNames_csv.xsl
 resource_file=/tmp/all_IdP_DisplayNames.csv
-$BIN_DIR/http_xsltproc.sh -F -o "$resource_file" "$xsl_file" "$xml_location"
+$BIN_DIR/http_xsltproc.sh -F -o $resource_file $xsl_file $xml_location
 exit_code=$?
 [ $exit_code -eq 1 ] && exit 0  # short-circuit if 304 response
 if [ $exit_code -gt 1 ]; then
@@ -100,7 +100,7 @@ Suppose there is an automated process that transforms the SAML metadata at ``xml
 ```Shell
 xsl_file=$LIB_DIR/list_all_RandS_IdPs_csv.xsl
 resource1_file=/tmp/all_RandS_IdPs.csv
-$BIN_DIR/http_xsltproc.sh -F -o "$resource1_file" "$xsl_file" "$xml_location"
+$BIN_DIR/http_xsltproc.sh -F -o $resource1_file $xsl_file $xml_location
 exit_code=$?
 [ $exit_code -eq 1 ] && exit 0  # short-circuit if 304 response
 if [ $exit_code -gt 1 ]; then
@@ -142,7 +142,7 @@ Suppose there is an automated process that transforms the SAML metadata at ``xml
 ```Shell
 xsl_file=$LIB_DIR/list_all_IdPs_csv.xsl
 resource1_file=/tmp/all_exported_IdPs.csv
-$BIN_DIR/http_xsltproc.sh -F -o "$resource1_file" "$xsl_file" "$xml_location"
+$BIN_DIR/http_xsltproc.sh -F -o $resource1_file $xsl_file $xml_location
 exit_code=$?
 [ $exit_code -eq 1 ] && exit 0  # short-circuit if 304 response
 if [ $exit_code -gt 1 ]; then
