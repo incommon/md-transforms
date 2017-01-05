@@ -29,6 +29,7 @@ $ ls -1 $BIN_DIR
 http_xsltproc.sh
 
 $ ls -1 $LIB_DIR 
+list_all_entities_with_legacy_security_contact_csv.xsl
 list_all_IdP_DisplayNames_csv.xsl
 list_all_IdPs_csv.xsl
 list_all_RandS_IdPs_csv.xsl
