@@ -105,12 +105,14 @@ while read source_file; do
 		exit $exit_status
 	fi
 done <<SOURCES
-$script_bin/lib/list_all_entities_with_legacy_security_contact_csv.xsl
 $script_bin/lib/list_all_IdP_DisplayNames_csv.xsl
 $script_bin/lib/list_all_IdPs_csv.xsl
 $script_bin/lib/list_all_RandS_IdPs_csv.xsl
 $script_bin/lib/list_all_RandS_SPs_csv.xsl
 $script_bin/lib/list_all_SPs_csv.xsl
+$script_bin/lib/security_contacts_legacy_list_csv.xsl
+$script_bin/lib/security_contacts_summary_json.xsl
+$script_bin/lib/security_contacts_summary_local_json.xsl
 SOURCES
 
 $verbose_mode && echo "$script_name: installation complete"
