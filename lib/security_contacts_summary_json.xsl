@@ -19,6 +19,8 @@
 	
 	This XSL transform takes a SAML metadata aggregate and produces 
 	a JSON file that summarizes the security contacts in metadata.
+	All entities are included in the summary, including entities
+	registered by other federations.
 -->
 <xsl:stylesheet version="1.0"
 	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -76,7 +78,7 @@
 		<xsl:text>[&#10;</xsl:text>
 		
 		<xsl:text>  {&#10;</xsl:text>
-		<xsl:text>    "heading": "Entities with standard security contact",&#10;</xsl:text>
+		<xsl:text>    "heading": "Entities with a standard security contact",&#10;</xsl:text>
 		<xsl:text>    "value": </xsl:text>
 		<xsl:value-of select="$numEntitiesStandardSecurityContact"/>
 		<xsl:text>&#10;</xsl:text>
@@ -86,7 +88,7 @@
 		<xsl:text>  ,&#10;</xsl:text>
 
 		<xsl:text>  {&#10;</xsl:text>
-		<xsl:text>    "heading": "Entities with legacy security contact",&#10;</xsl:text>
+		<xsl:text>    "heading": "Entities with a legacy security contact",&#10;</xsl:text>
 		<xsl:text>    "value": </xsl:text>
 		<xsl:value-of select="$numEntitiesLegacySecurityContact"/>
 		<xsl:text>&#10;</xsl:text>
@@ -96,7 +98,7 @@
 		<xsl:text>  ,&#10;</xsl:text>
 
 		<xsl:text>  {&#10;</xsl:text>
-		<xsl:text>    "heading": "Total entities with security contact",&#10;</xsl:text>
+		<xsl:text>    "heading": "Total entities with a security contact",&#10;</xsl:text>
 		<xsl:text>    "value": </xsl:text>
 		<xsl:value-of select="$totalNumEntitiesSecurityContact"/>
 		<xsl:text>&#10;</xsl:text>
