@@ -95,9 +95,8 @@ HELP_MSG
 
 script_name=${0##*/}  # equivalent to basename $0
 
-# library filenames (always list command_paths first)
-LIB_FILENAMES="command_paths.sh
-compatible_mktemp.sh
+# library filenames
+LIB_FILENAMES="core_lib.sh
 http_tools.sh"
 
 #######################################################################
