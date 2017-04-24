@@ -36,6 +36,7 @@ list_all_RandS_SPs_csv.xsl
 list_all_SPs_csv.xsl
 security_contacts_legacy_list_csv.xsl
 security_contacts_summary_json.xsl
+security_contacts_summary_local_json.xsl
 ```
 
 ## Overview
