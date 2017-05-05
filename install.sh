@@ -93,6 +93,7 @@ while read script_file; do
 	fi
 done <<SCRIPTS
 $script_bin/bin/http_xsltproc.sh
+$script_bin/bin/list_all_entities_exported.sh
 SCRIPTS
 
 # initialize lib dir
