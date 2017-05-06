@@ -93,7 +93,8 @@ while read script_file; do
 	fi
 done <<SCRIPTS
 $script_bin/bin/http_xsltproc.sh
-$script_bin/bin/list_all_entities_exported.sh
+$script_bin/bin/process_export_aggregate.sh
+$script_bin/bin/process_main_aggregate.sh
 SCRIPTS
 
 # initialize lib dir
