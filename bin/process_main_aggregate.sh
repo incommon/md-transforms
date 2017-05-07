@@ -161,6 +161,10 @@ if $help_mode; then
 fi
 
 # check the output directory
+if [ -z "$out_dir" ]; then
+	echo "ERROR: $script_name: no output directory specified" >&2
+	exit 2
+fi
 if [ ! -d "$out_dir" ]; then
 	echo "ERROR: $script_name: directory does not exist: $out_dir" >&2
 	exit 2
