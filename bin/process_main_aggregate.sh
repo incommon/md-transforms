@@ -113,14 +113,6 @@ fi
 LIB_FILENAMES="core_lib.sh
 http_tools.sh"
 
-# output filenames
-out_filenames[1]="all-idp-displaynames.csv"
-out_filenames[2]="all-idps-rands.csv"
-out_filenames[3]="all-sps-rands.csv"
-out_filenames[4]="security-contacts-legacy-list.csv"
-out_filenames[5]="security-contacts-summary.json"
-out_filenames[6]="security-contacts-summary-local.json"
-
 # XSL filenames
 xsl_filenames[1]="list_all_IdP_DisplayNames_csv.xsl"
 xsl_filenames[2]="list_all_RandS_IdPs_csv.xsl"
@@ -128,6 +120,14 @@ xsl_filenames[3]="list_all_RandS_SPs_csv.xsl"
 xsl_filenames[4]="security_contacts_legacy_list_csv.xsl"
 xsl_filenames[5]="security_contacts_summary_json.xsl"
 xsl_filenames[6]="security_contacts_summary_local_json.xsl"
+
+# output filenames
+out_filenames[1]="all-idp-displaynames.csv"
+out_filenames[2]="all-idps-rands.csv"
+out_filenames[3]="all-sps-rands.csv"
+out_filenames[4]="security-contacts-legacy-list.csv"
+out_filenames[5]="security-contacts-summary.json"
+out_filenames[6]="security-contacts-summary-local.json"
 
 #######################################################################
 # Process command-line options and arguments
