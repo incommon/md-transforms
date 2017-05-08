@@ -27,6 +27,8 @@ An installation directory will be created if one doesn't already exist. In any c
 ```Shell
 $ ls -1 $BIN_DIR
 http_xsltproc.sh
+process_export_aggregate.sh
+process_main_aggregate.sh
 
 $ ls -1 $LIB_DIR 
 list_all_IdP_DisplayNames_csv.xsl
