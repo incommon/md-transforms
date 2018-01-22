@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-	Copyright 2017 Internet2
+	Copyright 2018 Internet2
 
 	Licensed under the Apache License, Version 2.0 (the "License");
 	you may not use this file except in compliance with the License.
@@ -15,22 +15,22 @@
 	limitations under the License.
 -->
 <!--
-	list_all_IdP_baseline_compliance_csv.xsl
+	baseline_report_csv.xsl
 	
 	This XSL transform takes a SAML metadata aggregate and produces a list of
-	IdP DisplayNames as would be seen on a typical discovery interface. The script 
-	matches on every entity descriptor with an IdP role and produces a CSV file 
-	with the following fields:
-	
-	  1. IdP Display Name: mdui:DisplayName or md:OrganizationDisplayName (in that order)
-	  2. IdP Privacy URL or NONE
-	  3. IdP Logo present TRUE/FALSE
-	  4. IdP Tech contact or NONE
-	  5. IdP Admin contact or NONE
-	  6. IdP Security contact or NONE
-	  7. IdP Entity ID: @entityID
-	  8. IdP Discovery: "hide" or "show"
-	  9. Registrar ID: @registrationAuthority
+	IdP and SP baseline compliance factors containing the following fields:
+
+IdPs:
+          1. Organization Display Name
+          2. "IdP" string literal
+	  3. IdP Display Name: mdui:DisplayName or md:OrganizationDisplayName (in that order)
+	  4. IdP Privacy URL or NONE
+	  5. IdP Logo present TRUE/FALSE
+	  6. IdP Tech contact or NONE
+	  7. IdP Admin contact or NONE
+	  8. IdP Security contact or NONE
+	  9. IdP Entity ID: @entityID
+	  10. Registrar ID: @registrationAuthority
 	
 	The IdP Display Name field is set to "NONE" if neither mdui:DisplayName nor 
 	md:OrganizationDisplayName exist in the entity descriptor. The IdP Discovery 
@@ -38,6 +38,26 @@
 	entity attribute.
 	
 	BUG: Incorrectly processes an entity with multiple IDPSSODescriptor elements
+
+SPs:
+          1. Organization Display Name
+          2. "SP" string literal
+	  3. SP Display Name: mdui:DisplayName or md:OrganizationDisplayName (in that order)
+	  4. SP Privacy URL or NONE
+	  5. SP Logo present TRUE/FALSE
+	  6. SP Tech contact or NONE
+	  7. SP Admin contact or NONE
+	  8. SP Security contact or NONE
+	  9. SP Entity ID: @entityID
+	  10. Registrar ID: @registrationAuthority
+
+	The SP Display Name field is set to "NONE" if neither mdui:DisplayName nor
+	md:OrganizationDisplayName exist in the entity descriptor. The SP Discovery
+	field depends on the presence (resp., absence) of the hide-from-discovery
+	entity attribute.
+
+	BUG: Incorrectly processes an entity with multiple SPSSODescriptor elements
+
 -->
 <xsl:stylesheet version="1.0"
 	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -58,7 +78,7 @@
 
 	<!-- output the heading line -->
 	<xsl:template match="/">
-		<xsl:text>IdP Display Name, IdP Privacy URL,IdP Logo Present,IdP Tech Contact,IdP Admin Contact,IdP Security Contact,IdP Entity ID,IdP Discovery,Registrar ID</xsl:text>
+		<xsl:text>Organization Display Name,Entity Type,Entity Display Name,Privacy URL,Logo Present,Tech Contact,Admin Contact,Security Contact,Entity ID,Registrar ID</xsl:text>
 		<xsl:text>&#x0a;</xsl:text>
 		<xsl:apply-templates/>
 	</xsl:template>
@@ -75,7 +95,30 @@
 		<xsl:variable name="adminContact" select="normalize-space(md:ContactPerson[@contactType='administrative']/md:EmailAddress)"/>
 		<xsl:variable name="rEFEDSSecurityContact" select="normalize-space(md:ContactPerson[@remd:contactType='http://refeds.org/metadata/contactType/security']/md:EmailAddress)"/>
 		<xsl:variable name="inCommonSecurityContact" select="normalize-space(md:ContactPerson[@icmd:contactType='http://id.incommon.org/metadata/contactType/security']/md:EmailAddress)"/>	
-		
+
+		<!-- output md:OrganizationDisplayName or "NONE" (in that order) -->
+		<xsl:choose>
+			<xsl:when test="$orgDisplayName != ''">
+				<!-- escape literal double quotes in md:OrganizationDisplayName -->
+				<xsl:variable name="escapedOrgDisplayName">
+					<xsl:call-template name="string-replace-all">
+						<xsl:with-param name="string" select="$orgDisplayName"/>
+						<xsl:with-param name="search" select="$double_quote"/>
+						<xsl:with-param name="replace" select="$double_double_quote"/>
+					</xsl:call-template>
+				</xsl:variable>
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$escapedOrgDisplayName"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+	
+		<!-- output that this is an IdP entity descriptor -->
+		<xsl:text>IdP</xsl:text>
+	
 		<!-- output either mdui:DisplayName or md:OrganizationDisplayName or "NONE" (in that order) -->
 		<xsl:choose>
 			<xsl:when test="$displayName != ''">
@@ -182,6 +225,7 @@
 		<xsl:value-of select="@entityID"/>
 		
 		<!-- output "hide" or "show" depending on the hide-from-discovery entity attribute -->
+<!--
 		<xsl:text>,</xsl:text>
 		<xsl:choose>
 			<xsl:when test="md:Extensions/mdattr:EntityAttributes/saml:Attribute[@Name='http://macedir.org/entity-category']/saml:AttributeValue[text()='http://refeds.org/category/hide-from-discovery']">
@@ -191,7 +235,7 @@
 				<xsl:text>show</xsl:text>
 			</xsl:otherwise>
 		</xsl:choose>
-		
+-->		
 		<!-- output the registrar ID -->
 		<xsl:text>,</xsl:text>
 		<xsl:value-of select="md:Extensions/mdrpi:RegistrationInfo/@registrationAuthority"/>
@@ -199,7 +243,156 @@
 		<xsl:text>&#x0a;</xsl:text>
 	</xsl:template>
 	
-	<!-- 
+	<!-- match all entity descriptors with an SP role -->
+	<xsl:template match="//md:EntityDescriptor[md:SPSSODescriptor]">
+
+		<!-- compute the normalized values of mdui:DisplayName and md:OrganizationDisplayName -->
+		<xsl:variable name="displayName" select="normalize-space(md:SPSSODescriptor/md:Extensions/mdui:UIInfo/mdui:DisplayName[@xml:lang='en'])"/>
+		<xsl:variable name="orgDisplayName" select="normalize-space(md:Organization/md:OrganizationDisplayName[@xml:lang='en'])"/>
+		<xsl:variable name="privacyURL" select="normalize-space(md:SPSSODescriptor/md:Extensions/mdui:UIInfo/mdui:PrivacyStatementURL[@xml:lang='en'])"/>
+		<xsl:variable name="logo" select="normalize-space(md:SPSSODescriptor/md:Extensions/mdui:UIInfo/mdui:Logo)"/>
+		<xsl:variable name="techContact" select="normalize-space(md:ContactPerson[@contactType='technical']/md:EmailAddress)"/>
+		<xsl:variable name="adminContact" select="normalize-space(md:ContactPerson[@contactType='administrative']/md:EmailAddress)"/>
+		<xsl:variable name="rEFEDSSecurityContact" select="normalize-space(md:ContactPerson[@remd:contactType='http://refeds.org/metadata/contactType/security']/md:EmailAddress)"/>
+		<xsl:variable name="inCommonSecurityContact" select="normalize-space(md:ContactPerson[@icmd:contactType='http://id.incommon.org/metadata/contactType/security']/md:EmailAddress)"/>
+
+		<!-- output md:OrganizationDisplayName or "NONE" (in that order) -->
+		<xsl:choose>
+			<xsl:when test="$orgDisplayName != ''">
+				<!-- escape literal double quotes in md:OrganizationDisplayName -->
+				<xsl:variable name="escapedOrgDisplayName">
+					<xsl:call-template name="string-replace-all">
+						<xsl:with-param name="string" select="$orgDisplayName"/>
+						<xsl:with-param name="search" select="$double_quote"/>
+						<xsl:with-param name="replace" select="$double_double_quote"/>
+					</xsl:call-template>
+				</xsl:variable>
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$escapedOrgDisplayName"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		
+		<!-- output that this is an SP entity descriptor -->
+		<xsl:text>SP</xsl:text>
+
+		<!-- output either mdui:DisplayName or md:OrganizationDisplayName or "NONE" (in that order) -->
+		<xsl:choose>
+			<xsl:when test="$displayName != ''">
+				<!-- escape literal double quotes in mdui:DisplayName -->
+				<xsl:variable name="escapedDisplayName">
+					<xsl:call-template name="string-replace-all">
+						<xsl:with-param name="string" select="$displayName"/>
+						<xsl:with-param name="search" select="$double_quote"/>
+						<xsl:with-param name="replace" select="$double_double_quote"/>
+					</xsl:call-template>
+				</xsl:variable>
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$escapedDisplayName"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:when test="$orgDisplayName != ''">
+				<!-- escape literal double quotes in md:OrganizationDisplayName -->
+				<xsl:variable name="escapedOrgDisplayName">
+					<xsl:call-template name="string-replace-all">
+						<xsl:with-param name="string" select="$orgDisplayName"/>
+						<xsl:with-param name="search" select="$double_quote"/>
+						<xsl:with-param name="replace" select="$double_double_quote"/>
+					</xsl:call-template>
+				</xsl:variable>
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$escapedOrgDisplayName"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		<!-- output either mdui:privacyURL or "NONE" (in that order) -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$privacyURL != ''">
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$privacyURL"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		<!-- output Logo Present "TRUE" or "FALSE" -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$logo != ''">
+				<xsl:text>TRUE</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>FALSE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		<!-- output either tech contact or "NONE" (in that order) -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$techContact != ''">
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$techContact"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		<!-- output either admin contact or "NONE" (in that order) -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$adminContact != ''">
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$adminContact"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		<!-- output either REFEDS security contact, InCommon security contact or "NONE" (in that order) -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$rEFEDSSecurityContact != ''">
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$rEFEDSSecurityContact"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:when test="$inCommonSecurityContact != ''">
+				<xsl:text>"</xsl:text>
+				<xsl:value-of select="$inCommonSecurityContact"/>
+				<xsl:text>"</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+
+		<!-- output the SP entityID -->
+		<xsl:text>,</xsl:text>
+		<xsl:value-of select="@entityID"/>
+
+		<!-- output the registrar ID -->
+		<xsl:text>,</xsl:text>
+		<xsl:value-of select="md:Extensions/mdrpi:RegistrationInfo/@registrationAuthority"/>
+
+		<xsl:text>&#x0a;</xsl:text>
+	</xsl:template>
+
+	<!--
 		A named template that performs global (recursive) search-and-replace on a string
 		(similar to fn:replace(string, pattern, replace) in XSLT 2.0).
 		See: http://stackoverflow.com/questions/3067113/xslt-string-replace/3067130#3067130
