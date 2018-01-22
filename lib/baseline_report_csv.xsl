@@ -18,7 +18,7 @@
 	baseline_report_csv.xsl
 	
 	This XSL transform takes a SAML metadata aggregate and produces a list of
-	IdP and SP baseline compliance factors (documented at [1]) containing the following fields:
+	IdP and SP baseline compliance factors (documented at [1]) for entities registered by 'https://incommon.org', containing the following fields:
 
 IdPs:
           1. Organization Display Name
