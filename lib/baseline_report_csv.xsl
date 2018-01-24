@@ -31,6 +31,7 @@ IdPs:
 	  8. IdP Tech contact or NONE
 	  9. IdP Admin contact or NONE
 	  10. IdP Security contact or NONE
+	  11. IdP complies with baseline expectations "Y" or "N"
 	
 	The IdP Display Name field is set to "NONE" if neither mdui:DisplayName nor 
 	md:OrganizationDisplayName exist in the entity descriptor. The IdP Discovery 
@@ -50,6 +51,7 @@ SPs:
 	  8. SP Tech contact or NONE
 	  9. SP Admin contact or NONE
 	  10. SP Security contact or NONE
+	  11. SP complies with baseline expectations "Y" or "N"
 
 	The SP Display Name field is set to "NONE" if neither mdui:DisplayName nor
 	md:OrganizationDisplayName exist in the entity descriptor. The SP Discovery
@@ -82,7 +84,7 @@ SPs:
 
 	<!-- output the heading line -->
 	<xsl:template match="/">
-		<xsl:text>entityID,timestamp,Organization Display Name,Entity Type,Entity Display Name,Privacy URL,Logo Present,Tech Contact,Admin Contact,Security Contact</xsl:text>
+		<xsl:text>entityID,timestamp,Organization Display Name,Entity Type,Entity Display Name,Privacy URL,Logo Present,Tech Contact,Admin Contact,Security Contact,Complies</xsl:text>
 		<xsl:text>&#x0a;</xsl:text>
 		<xsl:apply-templates/>
 	</xsl:template>
@@ -231,6 +233,17 @@ SPs:
 			</xsl:when>
 			<xsl:otherwise>
 				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+		
+		<!-- output "Y" (complies) or "N" (does not comply) with baseline expectations -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$privacyURL != 'NONE' and $logo != '' and $techContact != '' and $adminContact != '' and ($rEFEDSSecurityContact != '' or $inCommonSecurityContact != '')">
+				<xsl:text>Y</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>N</xsl:text>
 			</xsl:otherwise>
 		</xsl:choose>
 		
@@ -401,6 +414,17 @@ SPs:
 			</xsl:when>
 			<xsl:otherwise>
 				<xsl:text>NONE</xsl:text>
+			</xsl:otherwise>
+		</xsl:choose>
+		
+		<!-- output "Y" (complies) or "N" (does not comply) with baseline expectations -->
+		<xsl:text>,</xsl:text>
+		<xsl:choose>
+			<xsl:when test="$privacyURL != 'NONE' and $logo != '' and $techContact != '' and $adminContact != '' and ($rEFEDSSecurityContact != '' or $inCommonSecurityContact != '')">
+				<xsl:text>Y</xsl:text>
+			</xsl:when>
+			<xsl:otherwise>
+				<xsl:text>N</xsl:text>
 			</xsl:otherwise>
 		</xsl:choose>
 
