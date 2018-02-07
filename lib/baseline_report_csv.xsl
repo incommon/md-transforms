@@ -25,7 +25,7 @@ IdPs:
       2. timestamp
       3. Organization Display Name
       4. "IdP" string literal
-	  5. IdP Display Name: mdui:DisplayName or md:OrganizationDisplayName (in that order)
+	  5. IdP Display Name: mdui:DisplayName
 	  6. IdP Privacy URL or NONE
 	  7. IdP Logo present TRUE/FALSE
 	  8. IdP Tech contact or NONE
@@ -45,7 +45,7 @@ SPs:
       2. timestamp
       3. Organization Display Name
       4. "SP" string literal
-	  5. SP Display Name: mdui:DisplayName or md:OrganizationDisplayName (in that order)
+	  5. SP Display Name: mdui:DisplayName
 	  6. SP Privacy URL or NONE
 	  7. SP Logo present TRUE/FALSE
 	  8. SP Tech contact or NONE
@@ -148,19 +148,6 @@ SPs:
 				</xsl:variable>
 				<xsl:text>"</xsl:text>
 				<xsl:value-of select="$escapedDisplayName"/>
-				<xsl:text>"</xsl:text>
-			</xsl:when>
-			<xsl:when test="$orgDisplayName != ''">
-				<!-- escape literal double quotes in md:OrganizationDisplayName -->
-				<xsl:variable name="escapedOrgDisplayName">
-					<xsl:call-template name="string-replace-all">
-						<xsl:with-param name="string" select="$orgDisplayName"/>
-						<xsl:with-param name="search" select="$double_quote"/>
-						<xsl:with-param name="replace" select="$double_double_quote"/>
-					</xsl:call-template>
-				</xsl:variable>
-				<xsl:text>"</xsl:text>
-				<xsl:value-of select="$escapedOrgDisplayName"/>
 				<xsl:text>"</xsl:text>
 			</xsl:when>
 			<xsl:otherwise>
@@ -329,19 +316,6 @@ SPs:
 				</xsl:variable>
 				<xsl:text>"</xsl:text>
 				<xsl:value-of select="$escapedDisplayName"/>
-				<xsl:text>"</xsl:text>
-			</xsl:when>
-			<xsl:when test="$orgDisplayName != ''">
-				<!-- escape literal double quotes in md:OrganizationDisplayName -->
-				<xsl:variable name="escapedOrgDisplayName">
-					<xsl:call-template name="string-replace-all">
-						<xsl:with-param name="string" select="$orgDisplayName"/>
-						<xsl:with-param name="search" select="$double_quote"/>
-						<xsl:with-param name="replace" select="$double_double_quote"/>
-					</xsl:call-template>
-				</xsl:variable>
-				<xsl:text>"</xsl:text>
-				<xsl:value-of select="$escapedOrgDisplayName"/>
 				<xsl:text>"</xsl:text>
 			</xsl:when>
 			<xsl:otherwise>
