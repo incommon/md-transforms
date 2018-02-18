@@ -226,7 +226,7 @@ SPs:
 		<!-- output "Y" (complies) or "N" (does not comply) with baseline expectations -->
 		<xsl:text>,</xsl:text>
 		<xsl:choose>
-			<xsl:when test="$privacyURL != 'NONE' and $logo != '' and $techContact != '' and $adminContact != '' and ($rEFEDSSecurityContact != '' or $inCommonSecurityContact != '')">
+			<xsl:when test="$privacyURL != '' and $logo != '' and $techContact != '' and $adminContact != '' and ($rEFEDSSecurityContact != '' or $inCommonSecurityContact != '')">
 				<xsl:text>Y</xsl:text>
 			</xsl:when>
 			<xsl:otherwise>
@@ -394,7 +394,7 @@ SPs:
 		<!-- output "Y" (complies) or "N" (does not comply) with baseline expectations -->
 		<xsl:text>,</xsl:text>
 		<xsl:choose>
-			<xsl:when test="$privacyURL != 'NONE' and $logo != '' and $techContact != '' and $adminContact != '' and ($rEFEDSSecurityContact != '' or $inCommonSecurityContact != '')">
+			<xsl:when test="$privacyURL != '' and $logo != '' and $techContact != '' and $adminContact != '' and ($rEFEDSSecurityContact != '' or $inCommonSecurityContact != '')">
 				<xsl:text>Y</xsl:text>
 			</xsl:when>
 			<xsl:otherwise>
