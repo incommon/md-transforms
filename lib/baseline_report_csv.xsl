@@ -34,9 +34,7 @@ IdPs:
 	  11. IdP complies with baseline expectations "Y" or "N"
 	
 	The IdP Display Name field is set to "NONE" if neither mdui:DisplayName nor 
-	md:OrganizationDisplayName exist in the entity descriptor. The IdP Discovery 
-	field depends on the presence (resp., absence) of the hide-from-discovery 
-	entity attribute.
+	md:OrganizationDisplayName exist in the entity descriptor. 
 	
 	BUG: Incorrectly processes an entity with multiple IDPSSODescriptor elements
 
@@ -54,9 +52,7 @@ SPs:
 	  11. SP complies with baseline expectations "Y" or "N"
 
 	The SP Display Name field is set to "NONE" if neither mdui:DisplayName nor
-	md:OrganizationDisplayName exist in the entity descriptor. The SP Discovery
-	field depends on the presence (resp., absence) of the hide-from-discovery
-	entity attribute.
+	md:OrganizationDisplayName exist in the entity descriptor.
 
 	BUG: Incorrectly processes an entity with multiple SPSSODescriptor elements
 
