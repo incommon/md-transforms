@@ -94,7 +94,7 @@ SPs:
 		<xsl:value-of select="$field_sep" />
 		<xsl:text>Entity Type</xsl:text>
 		<xsl:value-of select="$field_sep" />
-		<xsl:text>Egregiousness</xsl:text>
+		<xsl:text>Severity</xsl:text>
 		<xsl:value-of select="$field_sep" />
 		<xsl:text>Has Privacy Statement</xsl:text>
 		<xsl:value-of select="$field_sep" />
@@ -178,7 +178,7 @@ SPs:
 		<xsl:text>IdP</xsl:text>
 
 	
-		<!-- Egregiousness Logic:
+		<!-- Severity Logic:
 		     	Serious = missing privacy statement and at least one contact
 			 	Moderate = missing either privacy statement or at least one contact
 				Minor = missing only the logo
@@ -311,7 +311,7 @@ SPs:
 		<xsl:text>SP</xsl:text>
 
 	
-		<!-- Egregiousness Logic:
+		<!-- Severity Logic:
 		     	Serious = missing privacy statement and at least one contact
 			 	Moderate = missing either privacy statement or at least one contact
 				Minor = missing only the logo
